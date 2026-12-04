@@ -1,0 +1,213 @@
+{
+  "color": {
+    "$type": "color",
+    "white": {
+      "$value": "#ffffff"
+    },
+    "blue": {
+      "500": {
+        "$value": "#3b82f6"
+      },
+      "600": {
+        "$value": "#4f46e5"
+      },
+      "700": {
+        "$value": "#1d4ed8"
+      },
+      "800": {
+        "$value": "#1e40af"
+      }
+    },
+    "gray": {
+      "50": {
+        "$value": "#f9fafb"
+      },
+      "100": {
+        "$value": "#e5e7eb"
+      },
+      "500": {
+        "$value": "#6b7280"
+      },
+      "900": {
+        "$value": "#111827"
+      }
+    },
+    "red": {
+      "600": {
+        "$value": "#dc2626"
+      }
+    },
+    "neutral": {
+      "0": {
+        "$value": "#ffffff"
+      }
+    }
+  },
+  "dimension": {
+    "$type": "dimension",
+    "radius": {
+      "sm": {
+        "$value": "4px"
+      },
+      "md": {
+        "$value": "10px"
+      }
+    },
+    "space": {
+      "2": {
+        "$value": "8px"
+      },
+      "3": {
+        "$value": "12px"
+      },
+      "4": {
+        "$value": "16px"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": "Inter, system-ui, sans-serif"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "body": {
+        "$value": "16px"
+      },
+      "heading": {
+        "$value": "32px"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "bold": {
+        "$value": 700
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "brand": {
+        "primary": {
+          "$value": "{color.blue.600}",
+          "$description": "Main brand action color"
+        },
+        "primaryHover": {
+          "$value": "{color.blue.700}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.gray.900}"
+        },
+        "muted": {
+          "$value": "{color.gray.500}"
+        },
+        "onBrand": {
+          "$value": "{color.neutral.0}"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{color.white}"
+        },
+        "raised": {
+          "$value": "{color.gray.50}"
+        },
+        "sunken": {
+          "$value": "{color.gray.100}"
+        },
+        "overlay": {
+          "$value": "{semantic.color.surface.scrim}",
+          "$description": "Introduced in v2 with a mistake: overlay and scrim point at each other"
+        },
+        "scrim": {
+          "$value": "{semantic.color.surface.overlay}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.gray.100}"
+        }
+      },
+      "feedback": {
+        "danger": {
+          "$value": "{color.red.600}"
+        },
+        "success": {
+          "$value": "{color.green.600}"
+        }
+      }
+    },
+    "button": {
+      "primary": {
+        "background": {
+          "$type": "color",
+          "$value": "{semantic.color.brand.primary}"
+        },
+        "backgroundHover": {
+          "$type": "color",
+          "$value": "{semantic.color.brand.primaryHover}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{semantic.color.text.onBrand}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{dimension.radius.md}"
+        },
+        "paddingX": {
+          "$type": "dimension",
+          "$value": "{dimension.space.4}"
+        }
+      },
+      "secondary": {
+        "background": {
+          "$type": "color",
+          "$value": "{semantic.color.surface.raised}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{semantic.color.brand.primary}"
+        },
+        "border": {
+          "$type": "border",
+          "$value": "1px solid {semantic.color.brand.primary}"
+        }
+      },
+      "danger": {
+        "background": {
+          "$type": "color",
+          "$value": "{semantic.color.feedback.danger}"
+        }
+      }
+    },
+    "typography": {
+      "$type": "typography",
+      "body": {
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.body}",
+          "fontWeight": "{font.weight.regular}",
+          "lineHeight": 1.5
+        }
+      },
+      "heading": {
+        "$value": {
+          "fontFamily": "{font.family.sans}",
+          "fontSize": "{font.size.heading}",
+          "fontWeight": "{font.weight.bold}",
+          "lineHeight": 1.2
+        }
+      }
+    }
+  }
+}
