@@ -1,0 +1,86 @@
+{
+  "color": {
+    "base": {
+      "orange": {
+        "value": "#f97316",
+        "type": "color"
+      },
+      "amber": {
+        "value": "#f59e0b",
+        "type": "color"
+      },
+      "stone": {
+        "100": {
+          "value": "#f5f5f4"
+        },
+        "800": {
+          "value": "#292524"
+        }
+      },
+      "white": {
+        "value": "#ffffff"
+      },
+      "red": {
+        "value": "#dc2626"
+      },
+      "green": {
+        "value": "#16a34a"
+      }
+    },
+    "brand": {
+      "primary": {
+        "value": "{color.base.orange.value}",
+        "comment": "Primary call to action"
+      }
+    },
+    "background": {
+      "default": {
+        "value": "{color.base.white.value}"
+      },
+      "raised": {
+        "value": "{color.base.stone.100.value}"
+      }
+    },
+    "text": {
+      "default": {
+        "value": "{color.base.stone.800.value}"
+      }
+    },
+    "feedback": {
+      "danger": {
+        "value": "{color.base.red.value}"
+      },
+      "success": {
+        "value": "{color.base.green.value}"
+      }
+    }
+  },
+  "size": {
+    "radius": {
+      "md": {
+        "value": "4px"
+      }
+    },
+    "font": {
+      "heading": {
+        "value": "26px"
+      },
+      "body": {
+        "value": "15px"
+      }
+    }
+  },
+  "button": {
+    "primary": {
+      "background": {
+        "value": "{color.brand.primary.value}"
+      },
+      "text": {
+        "value": "{color.base.white.value}"
+      },
+      "radius": {
+        "value": "{size.radius.md.value}"
+      }
+    }
+  }
+}

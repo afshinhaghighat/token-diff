@@ -1,0 +1,146 @@
+{
+  "palette": {
+    "$type": "color",
+    "indigo": {
+      "500": {
+        "$value": "#6366f1"
+      },
+      "600": {
+        "$value": "#4f46e5"
+      }
+    },
+    "slate": {
+      "50": {
+        "$value": "#f8fafc"
+      },
+      "200": {
+        "$value": "#e2e8f0"
+      },
+      "700": {
+        "$value": "#334155"
+      },
+      "900": {
+        "$value": "#0f172a"
+      }
+    },
+    "rose": {
+      "600": {
+        "$value": "#e11d48"
+      }
+    },
+    "emerald": {
+      "600": {
+        "$value": "#059669"
+      }
+    },
+    "white": {
+      "$value": "#ffffff"
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "6px"
+    },
+    "card": {
+      "$value": "12px"
+    }
+  },
+  "semantic": {
+    "color": {
+      "$type": "color",
+      "brand": {
+        "primary": {
+          "$value": "{palette.indigo.600}"
+        },
+        "primaryHover": {
+          "$value": "{palette.indigo.500}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{palette.slate.900}"
+        },
+        "muted": {
+          "$value": "{palette.slate.700}"
+        },
+        "onBrand": {
+          "$value": "{palette.white}"
+        }
+      },
+      "surface": {
+        "default": {
+          "$value": "{palette.white}"
+        },
+        "raised": {
+          "$value": "{palette.slate.50}"
+        },
+        "sunken": {
+          "$value": "{palette.slate.200}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{palette.slate.200}"
+        }
+      },
+      "feedback": {
+        "danger": {
+          "$value": "{palette.rose.600}"
+        },
+        "success": {
+          "$value": "{palette.emerald.600}"
+        }
+      }
+    },
+    "button": {
+      "primary": {
+        "background": {
+          "$type": "color",
+          "$value": "{semantic.color.brand.primary}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{semantic.color.text.onBrand}"
+        },
+        "radius": {
+          "$type": "dimension",
+          "$value": "{radius.control}"
+        }
+      },
+      "secondary": {
+        "background": {
+          "$type": "color",
+          "$value": "{semantic.color.surface.raised}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{semantic.color.brand.primary}"
+        },
+        "border": {
+          "$type": "border",
+          "$value": "1px solid {semantic.color.border.default}"
+        }
+      }
+    },
+    "typography": {
+      "$type": "typography",
+      "heading": {
+        "$value": {
+          "fontFamily": "Georgia, serif",
+          "fontSize": "28px",
+          "fontWeight": 700,
+          "lineHeight": 1.2
+        }
+      },
+      "body": {
+        "$value": {
+          "fontFamily": "system-ui, sans-serif",
+          "fontSize": "15px",
+          "fontWeight": 400,
+          "lineHeight": 1.55
+        }
+      }
+    }
+  }
+}

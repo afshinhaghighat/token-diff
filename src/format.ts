@@ -68,6 +68,7 @@ export function toMarkdown(report: DiffReport, options: { title?: string } = {})
     (c) => {
       const note =
         IMPACT_LABEL[c.impact!]! +
+        (c.impact === 'type' ? ` (\`${c.old?.type ?? 'none'}\` → \`${c.new?.type ?? 'none'}\`)` : '') +
         (c.causes.length ? ` (from ${c.causes.map(code).join(', ')})` : '') +
         (c.dependents.length ? `; ${c.dependents.length} dependent${c.dependents.length === 1 ? '' : 's'}` : '');
       return `| ${code(c.path)} | ${shown(c.old)} | ${shown(c.new)} | ${note} |`;
@@ -93,7 +94,9 @@ export function toText(report: DiffReport): string {
     else {
       const via = c.causes.length ? `  (via ${c.causes.join(', ')})` : '';
       const pick = (s: NonNullable<TokenChange['old']>) => formatValue(c.impact === 'reference' ? s.raw : (s.value ?? s.raw));
-      out.push(`~ ${c.path}  ${pick(c.old!)} → ${pick(c.new!)}  [${c.impact}]${via}`);
+      const detail =
+        c.impact === 'type' ? `$type ${c.old!.type ?? '(none)'} → ${c.new!.type ?? '(none)'}` : `${pick(c.old!)} → ${pick(c.new!)}`;
+      out.push(`~ ${c.path}  ${detail}  [${c.impact}]${via}`);
     }
   }
   for (const d of report.diagnostics) out.push(`! ${d.side ?? ''} ${d.severity} ${d.code}: ${d.message}`);
