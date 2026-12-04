@@ -57,6 +57,7 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && vitest run",
     "test:watch": "vitest",
+    "example": "node dist/cli.js examples/tokens-v1.json examples/tokens-v2.json",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
