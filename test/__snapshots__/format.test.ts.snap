@@ -1,0 +1,27 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`toText > matches the example report snapshot 1`] = `
+"~ color.blue.600  #2563eb → #4f46e5  [value]
++ color.blue.800  #1e40af
+~ color.gray.100  #f3f4f6 → #e5e7eb  [value]
+- color.green.600  #16a34a
++ color.neutral.0  #ffffff
+~ dimension.radius.md  8px → 10px  [value]
+~ font.size.heading  28px → 32px  [value]
+~ semantic.button.primary.background  #2563eb → #4f46e5  [indirect]  (via color.blue.600)
+~ semantic.button.primary.radius  8px → 10px  [indirect]  (via dimension.radius.md)
+~ semantic.button.secondary.border  1px solid #2563eb → 1px solid #4f46e5  [indirect]  (via color.blue.600)
+~ semantic.button.secondary.text  #2563eb → #4f46e5  [indirect]  (via color.blue.600)
+~ semantic.color.border.default  #f3f4f6 → #e5e7eb  [indirect]  (via color.gray.100)
+~ semantic.color.brand.primary  #2563eb → #4f46e5  [indirect]  (via color.blue.600)
+~ semantic.color.feedback.success  #16a34a → {color.green.600}  [unresolved]
++ semantic.color.surface.overlay  {semantic.color.surface.scrim}
++ semantic.color.surface.scrim  {semantic.color.surface.overlay}
+~ semantic.color.surface.sunken  #f3f4f6 → #e5e7eb  [indirect]  (via color.gray.100)
+~ semantic.color.text.onBrand  {color.white} → {color.neutral.0}  [reference]
+~ semantic.typography.heading  {"fontFamily":"Inter, system-ui, sans-serif","fontSize":"28px","fontWeight":700,"lineHeight":1.2} → {"fontFamily":"Inter, system-ui, sans-serif","fontSize":"32px","fontWeight":700,"lineHeight":1.2}  [indirect]  (via font.size.heading)
+! new error circular-reference: Circular reference: semantic.color.surface.overlay → semantic.color.surface.scrim → semantic.color.surface.overlay
+! new error missing-reference: "semantic.color.feedback.success" references {color.green.600}, which does not exist.
+
+4 added, 1 removed, 14 changed, 27 unchanged, 2 errors"
+`;
