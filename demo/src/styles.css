@@ -24,7 +24,7 @@
   --good-bg: #dcf7e3;
   --hl: #1fb3be;
   --shadow: 0 1px 0 rgba(20, 22, 27, 0.04), 0 8px 24px -12px rgba(20, 22, 27, 0.18);
-  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
@@ -65,7 +65,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
 code, pre { font-family: var(--mono); }
 code { font-size: 0.86em; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
 .muted { color: var(--ink-2); }
 .small { font-size: 13px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -102,7 +102,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0
 /* Hero */
 .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding: 64px 0 56px; }
 .eyebrow { display: inline-block; line-height: 1.5; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-2); border: 1px solid var(--rule-strong); border-radius: 999px; padding: 4px 10px; background: var(--card); }
-.hero h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.02; margin: 18px 0 18px; font-weight: 600; letter-spacing: -0.025em; }
+.hero h1 { font-size: clamp(36px, 5.2vw, 60px); line-height: 1.04; margin: 18px 0 18px; font-weight: 800; letter-spacing: -0.035em; }
 .hero h1 em { font-style: normal; color: var(--brand-ink); }
 .lede { font-size: 18px; color: var(--ink-2); max-width: 560px; margin: 0; }
 .hero-cta { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 26px; }
@@ -120,7 +120,7 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0
 .pchip { flex: 1; background: var(--card); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
 .pchip-face { height: 92px; }
 .pchip-meta { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 10px; font-size: 12px; }
-.pchip-meta b { font-family: var(--serif); font-size: 15px; }
+.pchip-meta b { font-family: var(--display); font-size: 14px; font-weight: 700; }
 .proof-arrow { font-size: 22px; color: var(--ink-3); }
 .proof-fan { display: grid; gap: 8px; }
 .fan-row { display: grid; grid-template-columns: 18px 22px 1fr auto; gap: 8px; align-items: center; font-size: 12px; }
@@ -142,7 +142,7 @@ button.scenario:hover { transform: translateY(-2px); box-shadow: var(--shadow); 
 .scenario.on { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--brand), var(--shadow); }
 .scenario.custom { border-style: dashed; background: transparent; }
 .scn-num { font-family: var(--mono); font-size: 11px; color: var(--ink-3); }
-.scn-title { font-family: var(--serif); font-weight: 600; font-size: 18px; }
+.scn-title { font-family: var(--display); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
 .scn-blurb { font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
 @media (max-width: 1060px) { .scenarios { grid-template-columns: repeat(2, 1fr); } .scenario.custom { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .scenarios { grid-template-columns: 1fr; } }
@@ -169,7 +169,7 @@ button.scenario:hover { transform: translateY(-2px); box-shadow: var(--shadow); 
 .summary { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; margin: 22px 0 14px; }
 .stats { display: flex; gap: 8px; flex-wrap: wrap; }
 .stat { display: flex; align-items: baseline; gap: 6px; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; padding: 8px 14px; }
-.stat strong { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1; }
+.stat strong { font-family: var(--display); font-size: 22px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat span { font-size: 13px; color: var(--ink-2); }
 .stat.quiet strong { color: var(--ink-3); }
 .stat.alarm { background: var(--bad-bg); border-color: var(--bad); }
@@ -191,7 +191,7 @@ button.scenario:hover { transform: translateY(-2px); box-shadow: var(--shadow); 
 /* Diagnostics */
 .diagnostics { background: var(--card); border: 1px solid var(--rule); border-left: 4px solid var(--bad); border-radius: 14px; padding: 14px 18px; margin-bottom: 14px; }
 .diag-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
-.diag-head strong { font-family: var(--serif); font-size: 17px; }
+.diag-head strong { font-family: var(--display); font-size: 16px; }
 .diag-head span { color: var(--ink-2); font-size: 13px; }
 .diagnostics ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .diagnostics li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 13px; padding-top: 8px; border-top: 1px dashed var(--rule); }
@@ -248,7 +248,7 @@ code.missing { color: var(--bad); text-decoration: underline wavy; text-underlin
 .chip-card.is-broken .chip-face { background: repeating-linear-gradient(45deg, var(--bad-bg), var(--bad-bg) 6px, transparent 6px, transparent 12px); color: var(--bad); font-weight: 600; }
 .chip-card.is-empty .chip-face { background: repeating-linear-gradient(-45deg, var(--paper-2), var(--paper-2) 6px, transparent 6px, transparent 12px); }
 .chip-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--rule); }
-.chip-label span { font-family: var(--serif); font-weight: 600; }
+.chip-label span { font-family: var(--display); font-weight: 600; }
 .chip-label code { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .raw { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 12.5px; }
 .raw dt { color: var(--ink-3); font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding-top: 2px; }
