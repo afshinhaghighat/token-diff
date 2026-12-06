@@ -1,17 +1,8 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
-[Semantic Versioning](https://semver.org/).
+All notable changes to this project are recorded here, one entry per release. Versions follow [Semantic Versioning](https://semver.org): fixes are patch releases and new features are minor releases. While the version is 0.x, breaking changes bump the minor version and are marked **Breaking:**. How releases are made is described in [RELEASING.md](RELEASING.md).
 
-## [Unreleased]
-
-### Changed
-
-- Demo: refreshed color palette and typography (graphite neutrals, diff green
-  and red, token cyan, Inter headings).
-
-## [0.1.0] - 2026-12-03
+## [0.1.0](https://github.com/afshinhaghighat/token-diff/releases/tag/v0.1.0) - 2026-12-03
 
 ### Added
 
@@ -32,5 +23,3 @@ All notable changes to this project are documented here. The format follows
   CSS-variable and CLI outputs, in light and dark themes.
 - Example fixtures for a rebrand, broken aliases, a safe refactor and a Style Dictionary file.
 - `type` changes now show the old and new `$type` in text and Markdown output.
-
-[0.1.0]: https://github.com/afshinhaghighat/token-diff/releases/tag/v0.1.0
