@@ -155,6 +155,7 @@ export function App() {
           <a href={REPO}>GitHub</a>
           <a href={`${REPO}/blob/main/docs/reference.md`}>Reference</a>
           <a href={`${REPO}/blob/main/CHANGELOG.md`}>Changelog</a>
+          <a href="https://lucide.dev">Icons by Lucide</a>
           <a href="https://afshin.dev">Made by Afshin Haghighatnia</a>
         </div>
       </footer>

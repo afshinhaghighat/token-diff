@@ -237,6 +237,10 @@ JSON input only; values are compared as JSON (no color or unit normalization); D
 `$extends` and JSON-pointer `$ref` aliases are not interpreted yet. See the
 [full list](docs/reference.md#known-limitations).
 
+## Credits
+
+The demo's icons come from [Lucide](https://lucide.dev) (ISC).
+
 ## License
 
 [MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)

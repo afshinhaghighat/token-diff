@@ -10,6 +10,7 @@ All notable changes to this project are documented here. The format follows
 
 - Demo: refreshed color palette and typography (graphite neutrals, diff green
   and red, token cyan, Inter headings).
+- Demo: icons now come from Lucide.
 
 ## [0.1.0] - 2026-12-03
 
