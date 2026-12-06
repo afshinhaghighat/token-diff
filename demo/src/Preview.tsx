@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { formatValue, type JsonValue, type TokenSnapshot } from 'token-diff';
 import { css, typo, type Role, type RoleValue } from './roles';
+import { TriangleAlert } from 'lucide-react';
 
 const COLORISH = /^(#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(|oklch\(|oklab\(|lab\(|lch\(|color\()/i;
 
@@ -17,7 +18,11 @@ export function Chip({ snap, label }: { snap?: TokenSnapshot; label: string }) {
     <div className={`chip-card${broken ? ' is-broken' : ''}${!snap ? ' is-empty' : ''}`}>
       <div className="chip-face" style={color ? { background: color } : undefined}>
         {!color && snap && !broken && <ValuePreview snap={snap} />}
-        {broken && <span>⚠ unresolved</span>}
+        {broken && (
+          <span className="icon-text">
+            <TriangleAlert size={14} aria-hidden /> unresolved
+          </span>
+        )}
         {!snap && <span>not in this release</span>}
       </div>
       <div className="chip-label">

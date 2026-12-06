@@ -5,6 +5,7 @@ import { Outputs } from './Outputs';
 import { Chip, SampleUI, ValuePreview } from './Preview';
 import { mapRoles } from './roles';
 import { SCENARIOS } from './scenarios';
+import { TriangleAlert } from 'lucide-react';
 
 type Side = { name: string; text: string };
 type Filter = 'all' | 'added' | 'removed' | ChangeImpact;
@@ -395,7 +396,8 @@ function Detail({ report, oldSet, newSet, selected, setSelected, highlight }: { 
           </p>
         )}
         {change?.kind === 'removed' && change.dependents.length > 0 && (
-          <p className="warnline">⚠ Still referenced by {change.dependents.length} token{change.dependents.length === 1 ? '' : 's'}. Removing it breaks them.</p>
+          <p className="warnline icon-text">
+            <TriangleAlert size={15} aria-hidden /> Still referenced by {change.dependents.length} token{change.dependents.length === 1 ? '' : 's'}. Removing it breaks them.</p>
         )}
       </div>
 

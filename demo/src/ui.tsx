@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { Check } from 'lucide-react';
 
 export function CopyButton({ text, label = 'Copy', className = '' }: { text: string; label?: string; className?: string }) {
   const [done, setDone] = useState(false);
@@ -12,7 +13,13 @@ export function CopyButton({ text, label = 'Copy', className = '' }: { text: str
         })
       }
     >
-      {done ? '✓ Copied' : label}
+      {done ? (
+        <>
+          <Check size={14} strokeWidth={2.5} aria-hidden /> Copied
+        </>
+      ) : (
+        label
+      )}
     </button>
   );
 }
