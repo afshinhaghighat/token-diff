@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Hero } from './Hero';
 import { Playground } from './Playground';
 import { Code } from './ui';
+import { Columns2, GitPullRequest, GitCompareArrows, Radar, ShieldAlert, Waypoints, Moon, Sun, type LucideIcon } from 'lucide-react';
 
 const REPO = 'https://github.com/afshinhaghighat/token-diff';
 
@@ -30,67 +31,13 @@ function useTheme(): [Theme, () => void] {
 }
 
 const FEATURES = [
-  ['Two dialects, one model', 'W3C DTCG ($value, inherited $type) and legacy Style Dictionary (value) files are detected per file and flattened into the same normalized paths.', 'formats'],
-  ['Every alias, resolved', 'Whole-value, embedded ("1px solid {color.border}") and composite typography or shadow references resolve through a memoized graph walk.', 'graph'],
-  ['Changes with a reason', 'Each change is edited, via alias (with its root cause), re-pointed with the same value, a type change, or unresolved.', 'reason'],
-  ['Downstream impact', 'Pick any token to list every alias that depends on it, in both releases, with old and new values side by side.', 'impact'],
-  ['Targeted diagnostics', 'Missing and circular references are reported once, at their origin, with the full loop path. Unrelated changes stay visible.', 'diag'],
-  ['Built for review', 'Markdown for PRs, JSON for tooling, CSS variables for apps, and CLI exit codes that gate CI on broken aliases.', 'ship'],
-] as const;
-
-function Icon({ name }: { name: string }) {
-  const common = { width: 28, height: 28, viewBox: '0 0 28 28', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
-  switch (name) {
-    case 'formats':
-      return (
-        <svg {...common}>
-          <rect x="3" y="5" width="10" height="18" rx="2" />
-          <rect x="15" y="5" width="10" height="18" rx="2" />
-          <path d="M6 10h4M6 14h4M18 10h4M18 14h4" />
-        </svg>
-      );
-    case 'graph':
-      return (
-        <svg {...common}>
-          <circle cx="6" cy="14" r="3" />
-          <circle cx="22" cy="6" r="3" />
-          <circle cx="22" cy="22" r="3" />
-          <path d="M9 13l10-6M9 15l10 6" />
-        </svg>
-      );
-    case 'reason':
-      return (
-        <svg {...common}>
-          <rect x="3" y="8" width="9" height="12" rx="2" />
-          <rect x="16" y="8" width="9" height="12" rx="2" />
-          <path d="M12 14h4M14 12l2 2-2 2" />
-        </svg>
-      );
-    case 'impact':
-      return (
-        <svg {...common}>
-          <circle cx="14" cy="14" r="3" />
-          <circle cx="14" cy="14" r="7" opacity=".6" />
-          <circle cx="14" cy="14" r="11" opacity=".3" />
-        </svg>
-      );
-    case 'diag':
-      return (
-        <svg {...common}>
-          <path d="M8 9a6 6 0 1 1 0 10" />
-          <path d="M8 5v4h4" />
-          <path d="M14 12v4M14 19v.01" />
-        </svg>
-      );
-    default:
-      return (
-        <svg {...common}>
-          <path d="M5 21l4-1 12-12-3-3L6 17l-1 4z" />
-          <path d="M15 6l3 3" />
-        </svg>
-      );
-  }
-}
+  ['Two dialects, one model', 'W3C DTCG ($value, inherited $type) and legacy Style Dictionary (value) files are detected per file and flattened into the same normalized paths.', Columns2],
+  ['Every alias, resolved', 'Whole-value, embedded ("1px solid {color.border}") and composite typography or shadow references resolve through a memoized graph walk.', Waypoints],
+  ['Changes with a reason', 'Each change is edited, via alias (with its root cause), re-pointed with the same value, a type change, or unresolved.', GitCompareArrows],
+  ['Downstream impact', 'Pick any token to list every alias that depends on it, in both releases, with old and new values side by side.', Radar],
+  ['Targeted diagnostics', 'Missing and circular references are reported once, at their origin, with the full loop path. Unrelated changes stay visible.', ShieldAlert],
+  ['Built for review', 'Markdown for PRs, JSON for tooling, CSS variables for apps, and CLI exit codes that gate CI on broken aliases.', GitPullRequest],
+] as const satisfies readonly (readonly [string, string, LucideIcon])[];
 
 const CLI_SNIPPET = `# What changed between two releases?
 npx token-diff tokens@1.4.json tokens@1.5.json
@@ -140,7 +87,7 @@ export function App() {
             GitHub
           </a>
           <button className="theme" onClick={toggle} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>
-            {theme === 'dark' ? '☀' : '☾'}
+            {theme === 'dark' ? <Sun size={17} aria-hidden /> : <Moon size={17} aria-hidden />}
           </button>
         </div>
       </nav>
@@ -156,10 +103,10 @@ export function App() {
             <p>A plain JSON diff tells you a line changed. token-diff tells you which components look different, and why.</p>
           </header>
           <div className="feature-grid">
-            {FEATURES.map(([title, body, icon]) => (
+            {FEATURES.map(([title, body, Icon]) => (
               <div className="feature" key={title}>
                 <span className="feature-icon">
-                  <Icon name={icon} />
+                  <Icon size={26} strokeWidth={1.75} aria-hidden />
                 </span>
                 <h3>{title}</h3>
                 <p>{body}</p>
