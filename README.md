@@ -237,6 +237,10 @@ JSON input only; values are compared as JSON (no color or unit normalization); D
 `$extends` and JSON-pointer `$ref` aliases are not interpreted yet. See the
 [full list](docs/reference.md#known-limitations).
 
+## Changelog and versions
+
+Every merged change is logged in [CHANGELOG.md](CHANGELOG.md), and each version is tagged with a [GitHub release](https://github.com/afshinhaghighat/token-diff/releases). Fixes are patch releases and new features are minor releases; while the version is 0.x, a breaking change is a minor release marked **Breaking:** in the changelog. Each pull request adds a changeset (`npx changeset`); see [RELEASING.md](RELEASING.md).
+
 ## License
 
 [MIT](LICENSE) © [Afshin Haghighatnia](https://afshin.dev)
